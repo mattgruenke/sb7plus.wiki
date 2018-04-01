@@ -20,7 +20,7 @@ See page 6, for simplified diagram.
 * fixed-function
 * subdivides patches output by tessellation control shader.
 
-### Tesselation Evaluation Shader (Pg 35)
+### Tesselation Evaluation Shader (Pg. 35)
 * programmable
 * processes each vertex output by the tessellation engine
 * has access to patch-level data, output by control shader
