@@ -2,7 +2,7 @@ I found the density and scope of the Foundation chapters made it difficult for m
 
 These are mostly the tidbits which either caught my attention, or which I thought I'd later want to use.  It's not intended to be exhaustive, instead serving as: a summary, a concept index, and highlighting key details.
 
-Proper OpenGL references can be found hosted on Khronos' OpenGL page:
+Proper OpenGL references can be found hosted on [Khronos' OpenGL page](https://www.khronos.org/opengl/):
 * [Reference Pages](https://www.khronos.org/registry/OpenGL-Refpages/gl4/)
 * [Reference Cards](https://www.khronos.org/files/opengl45-quick-reference-card.pdf)
 * [OpenGL Wiki](https://www.khronos.org/opengl/wiki)
