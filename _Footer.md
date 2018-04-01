@@ -1,1 +1,1 @@
-[[Home]] [[Book-Notes]]
+[[Home]]
