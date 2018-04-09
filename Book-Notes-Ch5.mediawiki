@@ -1,0 +1,37 @@
+<h1>Chapter 5: Data</h1>
+=Vertex Attributes (Pg. 28, 110)=
+Syntax:
+:<code>layout (location = 0)</code><sup>1</sup> <code>in</code><sup>2</sup> <code>vec4</code><sup>3</sup> <code>offset</code><sup>4</sup><code>;</code>
+# optional layout qualifier
+# storage qualifier
+# type
+# name
+
+* accessed using glVertexAttrib*() or glGetAttribLocation()
+* storage qualifier <code>out</code> is used to pass data downstream
+* layout can specify other things, like <code>layout (vertices = N) out;</code> in tessellation (pg. 34) or <code>layout (triangles, equal_spacing, cw) in;</code> (pg. 36).
+
+=Interface Blocks (Pg. 31)=
+Syntax:
+:<code>out</code><sup>1</sup> <code>vs_out</code><sup>2</sup><br/>
+:<code>{</code><br/>
+:<code>    vec4 color;</code><sup>3</sup><br/>
+:<code>}</code> <code>vs_out</code><sup>4</sup><code>;</code>
+# storage qualifier
+# block name
+# members
+# instance name
+
+* group multiple variables
+* block names must match between stages
+* instance names are local
+
+=Uniforms - Default Block=
+
+=Buffer Bindings=
+
+=Uniform Blocks=
+
+=Shader Storage Blocks=
+
+[[Book-Notes-Ch6|Next]]
