@@ -1,5 +1,11 @@
 # Chapter 3: Following the Pipeline
 
+## Vertex Attributes
+[See Chapter 5 notes](Book-Notes-Ch5)
+
+## Interface Blocks
+[See Chapter 5 notes](Book-Notes-Ch5)
+
 ## The OpenGL Pipeline
 See page 6, for simplified diagram.
 
