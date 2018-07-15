@@ -55,6 +55,11 @@ Questions:
 * when drawing data from multiple buffers, only <code>...AttribBinding()</code> need be repeated
 
 =Uniform Blocks=
+* like interface blocks, except with storage qualifier <code>uniform</code>
+* bound to buffer objects, referred to as UBOs
+* can be changed by either modifying buffer contents ''or'' binding
+* buffers can be set using <code>glBufferData()</code> or <code>glMapBuffer()</code>; also <code>glBufferSubData()</code>, <code>glMapBufferRange()</code>
+* to align block members according to known rules, use <code>layout (std140)</code>
 
 =Shader Storage Blocks=
 
