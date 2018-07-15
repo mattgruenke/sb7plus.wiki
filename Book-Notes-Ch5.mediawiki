@@ -25,6 +25,7 @@ Syntax:
 
 Summary:
 * group multiple variables
+* facilitate communication between shader stages
 * block names must match between stages
 * instance names are local
 
@@ -41,13 +42,17 @@ Summary:
 * global constants settable only by host or initializer (i.e. default value)
 * seen by all shader stages
 * most common uniform is transformation matrix
-* support optional layout qualifier; location queryable via glGetUniformLocation()
+* support optional layout qualifier; location queryable via <code>glGetUniformLocation()</code>
 * shader compiler may discard unused uniforms
 
 Questions:
 * Must these be set for each primitive block?
 
-=Buffer Bindings=
+=Buffer Bindings (Pg. 109)=
+* vertex attributes can be set from vertex array objects (VAO) using <code>glVertexArray</code>{<code>AttribBinding</code>,<code>VertexBuffer</code>,<code>AttribFormat</code>}<code>()</code>, followed by <code>gl</code>{<code>Enable</code>,<code>Disable</code>}<code>VertexAttribArray()</code>
+* use <code>glEnableVertexArrayAttrib()</code> to use the data in the buffer, rather than values set via <code>glVertexAttrib*()</code>.
+* multiple attributes can be bound to single buffer via <code>...AttribBinding()</code>
+* when drawing data from multiple buffers, only <code>...AttribBinding()</code> need be repeated
 
 =Uniform Blocks=
 
