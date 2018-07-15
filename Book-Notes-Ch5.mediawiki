@@ -26,7 +26,14 @@ Syntax:
 * block names must match between stages
 * instance names are local
 
-=Uniforms - Default Block=
+=Uniforms - Default Block (Pg. 117)=
+Syntax:
+:<code>layout (location = 17)</code><sup>1</sup> <code>uniform</code> <code>mat4</code><sup>2</sup> <code>MVPMatrix</code><sup>3</sup><code>;</code>
+:<code>uniform</code> <code>float</code><sup>2</sup> <code>IoR</code><sup>3</sup> <code>= 1.0</code><sup>4</sup><code>;</code>
+# optional layout qualifier
+# type
+# name
+# optional default value
 
 =Buffer Bindings=
 
