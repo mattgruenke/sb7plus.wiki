@@ -60,6 +60,30 @@ Questions:
 * can be changed by either modifying buffer contents ''or'' binding
 * buffers can be set using <code>glBufferData()</code> or <code>glMapBuffer()</code>; also <code>glBufferSubData()</code>, <code>glMapBufferRange()</code>
 * to align block members according to known rules, use <code>layout (std140)</code>
+* individual block members may have <code>layout (offset = N)</code> qualifier, where N is in bytes
+* <code>align</code> layout qualifier can be used at individual or block level, and overrides (refines) <code>offset</code>
+* each block member is referred to by its index, which can be queried by <code>glUniformIndices()</code>
+* aspects of each member can the be queried via <code>glGetActiveUniformsiv()</code> using the constants <code>GL_UNIFORM_n</code>, where ''n'' is one of:
+** <code>TYPE</code>
+** <code>SIZE</code>
+** <code>NAME_LENGTH</code>
+** <code>BLOCK_INDEX</code>
+** <code>OFFSET</code>
+** <code>ARRAY_STRIDE</code>
+** <code>MATRIX_STRIDE</code>
+** <code>IS_ROW_MAJOR</code>
+* program-wide limits on uniform buffer bindings query-able via <code>GL_MAX_UNIFORM_BUFFERS</code>
+* per-stage limits query-able via <code>GL_MAX_n_UNIFORM_BUFFERS</code>, where n is one of:
+** <code>VERTEX</code>
+** <code>GEOMETRY</code>
+** <code>TESS_CONTROL</code>
+** <code>TESS_EVALUATION</code>
+** <code>FRAGMENT</code>
+* to find index of a specific uniform block: <code>glGetUniformBlockIndex()</code>; see <code>GL_MAX_UNIFORM_BUFFER_BINDINGS</code> used in <code>glUniformBlockBinding()</code>
+* binding index can also be specified via <code>binding=N</code> layout qualifier
+* uniform block bindings are finally bound to buffers using <code>glBindBufferBase()</code>
+* double-indirection is useful for matching block bindings across multiple programs
+* query <code>GL_MAX_UNIFORM_BLOCK_{SIZE,BINDINGS}</code>; standard says >= {64k,14}
 
 =Shader Storage Blocks=
 
