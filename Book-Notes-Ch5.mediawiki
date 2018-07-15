@@ -7,6 +7,7 @@ Syntax:
 # type
 # name
 
+Summary:
 * accessed using glVertexAttrib*() or glGetAttribLocation()
 * storage qualifier <code>out</code> is used to pass data downstream
 * layout can specify other things, like <code>layout (vertices = N) out;</code> in tessellation (pg. 34) or <code>layout (triangles, equal_spacing, cw) in;</code> (pg. 36).
@@ -22,6 +23,7 @@ Syntax:
 # members
 # instance name
 
+Summary:
 * group multiple variables
 * block names must match between stages
 * instance names are local
@@ -34,6 +36,16 @@ Syntax:
 # type
 # name
 # optional default value
+
+Summary:
+* global constants settable only by host or initializer (i.e. default value)
+* seen by all shader stages
+* most common uniform is transformation matrix
+* support optional layout qualifier; location queryable via glGetUniformLocation()
+* shader compiler may discard unused uniforms
+
+Questions:
+* Must these be set for each primitive block?
 
 =Buffer Bindings=
 
