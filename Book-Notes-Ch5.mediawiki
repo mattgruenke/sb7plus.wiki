@@ -54,7 +54,7 @@ Questions:
 * multiple attributes can be bound to single buffer via <code>...AttribBinding()</code>
 * when drawing data from multiple buffers, only <code>...AttribBinding()</code> need be repeated
 
-=Uniform Blocks=
+=Uniform Blocks (Pg. 121)=
 * like interface blocks, except with storage qualifier <code>uniform</code>
 * bound to buffer objects, referred to as UBOs
 * can be changed by either modifying buffer contents ''or'' binding
@@ -85,6 +85,25 @@ Questions:
 * double-indirection is useful for matching block bindings across multiple programs
 * query <code>GL_MAX_UNIFORM_BLOCK_{SIZE,BINDINGS}</code>; standard says >= {64k,14}
 
-=Shader Storage Blocks=
+=Shader Storage Blocks (Pg. 140)=
+Syntax:
+ <nowiki>struct s
+ {
+     int  i;
+     vec4 loc;
+ };
+
+ layout (binding = 0, std430) buffer b
+ {
+     vec3 scale;
+     int  counts[16];
+     s    obj;
+ };</nowiki>
+
+Summary:
+* like uniform blocks; bindable to <code>GL_SHADER_STORAGE_BUFFER</code>
+* writable by shaders; even via atomic operations
+* can be much bigger, but less efficient than uniform blocks
+* supports std430 layout qualifier
 
 [[Book-Notes-Ch6|Next]]
