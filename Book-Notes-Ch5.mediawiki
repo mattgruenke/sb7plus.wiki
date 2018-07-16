@@ -106,11 +106,49 @@ Summary:
 * can be much bigger, but less efficient than uniform blocks
 * supports std430 layout qualifier
 
-=OpenGL Atomics=
-==Atomic Memory Operations (Pg. 142)==
-==Atomic Counters (Pg. 147)==
-==Atomic Image Operations (Pg. 188)==
+=Atomics=
+Atomics breakdown as follows:
+* Atomic memory operations enable shader code to atomically operate on individual memory locations, in shader storage blocks.
+* For atomicity between different shader invocations, OpenGL provides Atomic Counter objects.  These are also faster than atomic memory operations.
+* Barriers enable synchronization of non-atomic memory accesses, as well as atomics.
 
-=Memory Barriers (Pg. 145-147, 151-152, 195)=
+==Atomic Memory Operations (Pg. 142)==
+* only support int and uint (both 32-bit)
+* return original value
+* supported ops:
+** Add
+** And, Or, Xor
+** Min, Max
+** Exchange, CompSwap
+
+==Atomic Counters (Pg. 147)==
+Syntax:
+:<code>layout (binding = N, offset = M) uniform atomic_uint my_variable;</code>
+
+Summary:
+* buffer-backed shader variables, using <code>GL_ATOMIC_COUNTER_BUFFER</code> buffer bindings
+* can be shared across pipeline stages
+* faster than atomic memory operations - can be cached on-chip
+* to ensure updates from one shader are seen by another, must use barrier
+* supported operations:
+** increment
+** decrement
+** sample (i.e. read)
+
+==Atomic Image Operations (Pg. 188)==
+* similar to atomic memory ops, except names begin with <code>imageAtomic</code>
+* accept a N-dimensional image and coordinate.
+
+==Memory Barriers (Pg. 145-147, 151-152, 195)==
+* synchronize memory ops within or between memory subsystems
+* needed even for one shader to see output from a prior one
+* flags indicate which consumers need to see the updates
+* source is assumed to be writes from other shaders
+* in shader code, barriers are used for self-synchronization (i.e. correct ordering of memory ops)
+* instead of flags, shader barriers use dedicated functions for each memory type:
+** memoryBarrier()
+** memoryBarrierBuffer()
+** memoryBarrierAtomicCounter()
+** memoryBarrierImage()
 
 [[Book-Notes-Ch6|Next]]
