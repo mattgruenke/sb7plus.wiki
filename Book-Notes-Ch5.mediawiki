@@ -146,9 +146,67 @@ Summary:
 * source is assumed to be writes from other shaders
 * in shader code, barriers are used for self-synchronization (i.e. correct ordering of memory ops)
 * instead of flags, shader barriers use dedicated functions for each memory type:
-** memoryBarrier()
-** memoryBarrierBuffer()
-** memoryBarrierAtomicCounter()
-** memoryBarrierImage()
+** <code>memoryBarrier()</code>
+** <code>memoryBarrierBuffer()</code>
+** <code>memoryBarrierAtomicCounter()</code>
+** <code>memoryBarrierImage()</code>
+
+=Textures (pg. 152)=
+* <code>glCreateTextures()</code> - allocates texture objects; deallocate with <code>glDeleteTextures()</code>
+* <code>glBindTexture()</code> - binds it to a target & specifies the type
+* <code>glTexStorage2D()</code> - allocates storage
+* <code>glTexSubImage2D()</code> - used to fill the texture
+* <code>glClearTexSubImage()</code> - sets texels to a fixed value
+
+==Targets (pg. 154)==
+Noteworthy points:
+* <code>GL_TEXTURE_RECTANGLE</code> - subset of 2D; no longer needed
+* <code>GL_TEXTURE_BUFFER</code> - buffer-backed texture, similar to 1D.  Lacks size restrictions and features (e.g. filtering) of 1D.
+
+==Samplers (pg. 156)==
+* Shaders use sampler variables to access textures
+* <code>texelFetch()</code> built-in evaluates sampler at a given integer coordinate, performing no filtering; always returns 4D vector
+* sampler types correspond to texture targets
+* sampler types prefixed with <code>u</code> or <code>i</code> are used with integer textures
+* <code>textureSize()</code> returns texture dimensions
+
+==Configuring Samplers (pg 164.)==
+* Each texture has an embedded sampler, by default.  These are configurable via <code>glTextureParameter*()</code>.
+* Samplers can be created using <code>glCreateSamplers()</code>, and configured using <code>glSamplerParameter*()</code>.
+* <code>glBindSampler()</code> binds it to a given texture unit.
+
+==Multi-Texturing (pg. 166)==
+* Shaders can bind samplers to different units with the <code>binding</code> layout qualifier.
+* By default, all samplers and bound to unit 0.
+* Instead of <code>glBindTexture()</code>, use <code>glBindTextureUnit()</code> to specify the unit.
+
+==Texture Filtering (pg. 167)==
+* Shader built-in <code>texture()</code> accepts unit-normalized coordinates and applies filtering.
+* Like <code>texelFetch()</code>, return type and coordinate parameter are determined by sampler type.
+* result is always a 4D vector.
+* Use <code>glSamplerParameteri()</code>, to specify <code>GL_TEXTURE_{MIN/MAG}_FILTER</code>.
+* '''Note:''' default <code>MIN</code> filter assumes MIP maps - ''must override'', if not using
+* <code>GL_LINEAR</code> and <code>GL_NEAREST</code> are the only non-MIP mapped modes in OpenGL 4.5.
+
+==MIP Mapping (pg. 169)==
+* can specify base and max levels, using <code>GL_TEXTURE_{BASE,MAX}_LEVEL</code>
+* <code>GL_TEXTURE_MIN_FILTER</code> now has 4 extra modes: (only 2 shown, for brevity)
+** <code>GL_LINEAR_MIPMAP_NEAREST</code> - linear-interpolate within nearest MIP map level
+** <code>GL_NEAREST_MIPMAP_LINEAR</code> - nearest-neighbor within levels; linear interpolation between
+* <code>glGenerateTextureMipmap()</code> can compute the levels for you, but quality is implementation-dependent
+
+==Texture Wrapping (pg. 174)==
+* For each component: <code>GL_TEXTURE_WRAP_{S,T,R}</code> a separate wrapping mode can be specified.
+* Modes:
+** <code>GL_REPEAT</code> - wraps (e.g. tiled floor)
+** <code>GL_MIRRORED_REPEAT</code> - reflects about edge
+** <code>GL_CLAMP_TO_EDGE</code> - repeats edge pixel
+** <code>GL_CLAMP_TO_BORDER</code> - uses <code>GL_TEXTURE_BORDER_COLOR</code>
+** <code>GL_MIRROR_CLAMP_TO_EDGE</code> - mirrors one time, then clamps to edge
+
+==Array Textures (pg. 177)==
+* 1D, 2D, and cube maps can be grouped into arrays; similar to 3D, except no filtering between layers
+* allocated and accessed with <code>glTexStorage3D()</code> and <code>glTexSubImage3D()</code>, where z -> layer; can often be larger than 3D textures
+* 2D array textures use type <code>sampler2DArray</code>, which is used by passing a vec3 to <code>texture()</code> the layer index being specified by the 3rd float!
 
 [[Book-Notes-Ch6|Next]]
