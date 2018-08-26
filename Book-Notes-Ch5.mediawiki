@@ -225,4 +225,10 @@ Noteworthy points:
 * Reading/writing compressed data must be block-aligned
 * Shared-exponent (i.e. for floating-point textures) isn't treated as a compressed format.
 
+==Texture Views (pg. 199)==
+* provide alternate way to access raw, underlying memory
+* created using <code>glTextureView()</code>
+* target compatibility rules defined in table 5.14
+* format compatibility rules defined in table 5.15
+
 [[Book-Notes-Ch6|Next]]
