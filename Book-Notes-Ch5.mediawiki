@@ -217,4 +217,12 @@ Noteworthy points:
 * format must be in the same class as passed during allocation (i.e. to <code>glTextureStorage2D()</code>; see table 5.10)
 * Image uniforms declared for reading must specify a format as a layout qualifier (see table 5.11).
 
+==Texture Compression (pg. 195)==
+* Formats listed in table 5.13
+* Generic formats allow driver to pick best format.
+* Non-generic formats can be pre-compressed and loaded with <code>glCompressedTextureSubImage*()</code>
+* Non-generic formats can be read, in compressed form, via <code>glGetCompressedTexImage()</code>.
+* Reading/writing compressed data must be block-aligned
+* Shared-exponent (i.e. for floating-point textures) isn't treated as a compressed format.
+
 [[Book-Notes-Ch6|Next]]
