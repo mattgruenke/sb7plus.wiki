@@ -209,4 +209,12 @@ Noteworthy points:
 * allocated and accessed with <code>glTexStorage3D()</code> and <code>glTexSubImage3D()</code>, where z -> layer; can often be larger than 3D textures
 * 2D array textures use type <code>sampler2DArray</code>, which is used by passing a vec3 to <code>texture()</code> the layer index being specified by the 3rd float!
 
+==Writing to Textures from Shaders (pg. 182)==
+* Must declare image-type variable as uniform, to associate it with image unit.
+* Reads & writes use <code>imageLoad()</code> and <code>imageStore()</code>, which accept int coordinates and don't perform filtering.
+* param/return is always <code>vec4</code> (or <code>ivec4</code>/<code>uvec4</code> for <code>iimageND</code>/<code>uimageND</code>)
+* <code>glBindImageTexture()</code> associates image uniforms with image units
+* format must be in the same class as passed during allocation (i.e. to <code>glTextureStorage2D()</code>; see table 5.10)
+* Image uniforms declared for reading must specify a format as a layout qualifier (see table 5.11).
+
 [[Book-Notes-Ch6|Next]]
