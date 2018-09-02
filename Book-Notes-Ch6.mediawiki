@@ -54,4 +54,8 @@
 ** <code>length()</code>
 * supports arrays of arrays and arrays of structures
 
+=Structures (Pg. 210)=
+* declared and defined using struct keyword, like C
+* typename used without struct, like C++
+
 ''To be continued''
