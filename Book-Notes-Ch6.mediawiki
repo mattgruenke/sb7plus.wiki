@@ -1,0 +1,57 @@
+<h1>Chapter 6: Shaders and Programs</h1>
+
+=Data Types: Scalar (Pg. 206)=
+* floating-point isn't IEEE-compliant, but still IEEE-754 formatted
+* floating-point types for 32- and 64-bit
+* <code>int</code> and uint are 32-bit; actual typename for uint is <code>unsigned int</code>
+* no <code>short</code>, <code>char</code>, or strings
+* <code>bool</code> type supports <code>true</code> & <code>false</code>
+
+=Vectors (Pg. 208)=
+* up to 4-elements; supports all scalar types
+* can use <code>operator[]()</code> to access elements, or <code>.</code>{<code>x</code>,<code>y</code>,<code>z</code>,<code>w</code>}, <code>.</code>{<code>s</code>,<code>t</code>,<code>p</code>,<code>q</code>}, or <code>.</code>{<code>r</code>,<code>g</code>,<code>b</code>,<code>a</code>}
+* <code>operator.()</code> can accept a sequence of n members, in order to create n-element vector
+* vector typenames are <code>vec</code>, prefixed by {<code>i</code>,<code>u</code>,<code>b</code>,<code>d</code>} for components of type <code>int</code>, <code>unsigned int</code>, <code>bool</code>, or <code>double</code>, with a numeric suffix indicating length.
+* constructor syntax simply concatenates all parameters
+* operators <code>+</code>, <code>-</code>, <code>*</code>, and <code>/</code> are component-wise
+* builtins:
+** <code>outerProduct()</code>
+** <code>lessThan()</code>
+** <code>lessThanEqual()</code>
+** <code>equal()</code>
+** <code>notEqual()</code>
+** <code>greaterThanEqual()</code>
+** <code>greaterThan()</code>
+** <code>length()</code>
+** <code>distance()</code>
+** <code>normalize()</code>
+** <code>dot()</code>
+** <code>cross()</code>
+* <code>bvec</code> builtins:
+** <code>any()</code>
+** <code>all()</code>
+** <code>not()</code>
+
+=Matrices (Pg. 208)=
+* up to 4x4
+* support only <code>float</code> and <code>double</code>
+* syntax for access behaves as if matrices are arrays of column vectors
+* typename is <code>mat</code> or <code>dmat</code>, followed by ''N'' (for square matrices) or ''N''<code>x</code>''M'' for N rows and M columns
+* operators are component-wise, except that <code>*</code> computes mat x vec or mat x mat products
+* component-wise matrix multiplication can be performed via <code>matrixCompMult()</code>
+* builtins:
+** <code>transpose()</code>
+** <code>inverse()</code>
+** <code>determinant()</code>
+
+=Arrays (Pg. 210)=
+* supported declaration syntax:
+** ''type'' ''var''<code>[</code>''n''<code>]</code>
+** ''type''<code>[</code>''n''<code>]</code> ''var''
+* initialization can use either C-style or constructor syntax
+* can be function return values
+* builtin member functions:
+** <code>length()</code>
+* supports arrays of arrays and arrays of structures
+
+''To be continued''
