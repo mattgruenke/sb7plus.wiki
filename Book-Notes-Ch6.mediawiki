@@ -58,4 +58,36 @@
 * declared and defined using struct keyword, like C
 * typename used without struct, like C++
 
+=Math Built-ins=
+* component-wise:
+** <code>abs()</code>
+** <code>sign()</code>
+** <code>ceil()</code>
+** <code>floor()</code>
+** <code>trunc()</code>
+** <code>round()</code>
+** <code>roundEven()</code> - bankers' rounding
+** <code>frac()</code>
+** <code>mod()</code>
+** <code>modf()</code>
+** <code>min()</code>
+** <code>max()</code>
+* <code>clamp()</code> - accepts both scalar and vector extents
+* <code>mix()</code> - linear interpolation
+* <code>step()</code> - implements thresholding, outputting 0 or 1
+* <code>smoothstep()</code> - performs Hermite interpolation
+* <code>fma()</code> - fused multiply-add
+* support for > 32-bit integers:
+** <code>uaddCarry()</code>
+** <code>usubBorrow()</code>
+** <code>imulExtended()</code>
+** etc.
+* trigonometry & exponential: including <code>radians()</code> and <code>degrees()</code> - named after the destination unit
+* <code>inversesqrt()</code> - 1/<code>sqrt()</code>
+* vector graphics operations:
+** <code>reflect()</code>
+** <code>refract()</code>
+** <code>faceforward()</code>
+
+
 ''To be continued''
