@@ -89,5 +89,15 @@
 ** <code>refract()</code>
 ** <code>faceforward()</code>
 
+=Data Manipulation Built-ins=
+* <code>frexp()</code> and <code>ldexp()</code> for dismantling & assembling floating-point values
+* <code>uintBitsToFloat()</code> and <code>floatBitsToUint()</code> for lower-level control
+* <code>isnan()</code>, <code>isinf()</code>
+* <code>packSnormNxD()</code>, <code>packUnormNxD()</code> - pack Nscaled vector elements as D-bit components of a 32-bit word
+* <code>unpackUnormNxD()</code>, <code>unpackSnormNxD()</code> - inverse of pack functions
+* normalization is -1 to 1.0 for S, 0 to 1 for U
+* <code>packDoubleNxD()</code> and <code>packHalfNxD()</code> - provided for working with 64-bit and 16-bit floats
+* <code>bitfieldExtract()</code>, <code>bitfieldInsert()</code>, and <code>bitfieldReverse()</code> - provided for bitfield manipulation
+* <code>bitCount()</code>, <code>findLSB()</code>, <code>findMSB()</code> - other bit-level built-ins
 
 ''To be continued''
