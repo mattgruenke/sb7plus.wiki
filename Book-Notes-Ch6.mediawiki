@@ -100,4 +100,31 @@
 * <code>bitfieldExtract()</code>, <code>bitfieldInsert()</code>, and <code>bitfieldReverse()</code> - provided for bitfield manipulation
 * <code>bitCount()</code>, <code>findLSB()</code>, <code>findMSB()</code> - other bit-level built-ins
 
+=Compilation Feedback=
+* <code>glGetShaderiv()</code> can be used to query:
+** <code>GL_COMPILE_STATUS</code>
+** <code>GL_SHADER_TYPE</code>
+** <code>GL_SHADER_SOURCE_LENGTH</code>
+** <code>GL_INFO_LOG_LENGTH</code>
+* <code>glGetShaderInfoLog()</code> - compiler errors, warnings, and messages
+
+=Linker Feedback=
+* <code>glGetProgramiv()</code> can be used to query:
+** <code>GL_LINK_STATUS</code>
+** <code>GL_INFO_LOG_LENGTH</code>
+** <code>GL_ATTACHED_SHADERS</code>
+** <code>GL_ACTIVE_ATTRIBUTES</code>
+** <code>GL_ACTIVE_UNIFORMS</code>
+** <code>GL_ACTIVE_UNIFORM_BLOCKS</code>
+** <code>GL_PROGRAM_BINARY_LENGTH</code>
+* <code>glGetProgramInfoLog()</code> - linker errors, warnings, and messages
+
+=Separable Program Mode=
+* Before linking, set <code>GL_PROGRAM_SEPARABLE</code> via <code>glProgramParameteri()</code>
+* Programs are combined into pipelines created with <code>glGenProgramPipelines()</code> by calling <code>glUseProgramStages()</code> on each program contributing stages to the pipeline.
+* Finally, call <code>glBindProgramPipeline()</code> to use it.
+* <code>glGetProgramStageiv()</code> is used to query stages:
+** <code>GL_ACTIVE_SUBROUTINES</code>
+
+
 ''To be continued''
