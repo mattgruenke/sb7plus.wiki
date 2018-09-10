@@ -126,5 +126,18 @@
 * <code>glGetProgramStageiv()</code> is used to query stages:
 ** <code>GL_ACTIVE_SUBROUTINES</code>
 
+=Interface Matching=
+* Shader stage inputs & outputs are matched based on name and type.
+* Qualification must also match.
+* Interface blocks and structs must have same members in same order.
+* Arrays must match in size.
+* <code>layout</code> qualifier may be used as a substitute for matching by name.
+
+=Interface Inspection=
+* <code>glGetProgramInterfaceiv()</code> can be used to inspect <code>GL_PROGRAM_INPUT</code> or <code>GL_PROGRAM_OUTPUT</code>.
+** <code>GL_ACTIVE_RESOURCES</code> indicates number of inputs or outputs.
+* <code>glGetProgramResourceName()</code> can query the name of a given member.
+* <code>glGetProgramResourceiv()</code> can query one or more attributes of a given member.
+
 
 ''To be continued''
