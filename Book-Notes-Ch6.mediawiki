@@ -139,5 +139,19 @@
 * <code>glGetProgramResourceName()</code> can query the name of a given member.
 * <code>glGetProgramResourceiv()</code> can query one or more attributes of a given member.
 
+=Subroutine Uniforms=
+* Like function pointers set by host.
+* <code>subroutine</code> keyword either creates or references an identifier for grouping compatible functions and uniforms.
+* Subroutine uniforms are set as an array, with locations of subroutines being set (GLSL >= 430) via <code>layout (index)</code> and queryable via <code>glGetProgramResourceIndex()</code>.
+* length of array can be queried
+* set via <code>glUniformSubroutinesuiv()</code> - tied to context and scope of program usage
+* have no default value - ''must be set every time!''
+* more efficient than changing program object
 
-''To be continued''
+=Program Binaries=
+* Call <code>glProgramParametri()</code> with <code>GL_PROGRAM_BINARY_RETRIEVABLE_HINT = GL_TRUE</code>, before linking.
+* <code>glGetProgramBinary()</code> fetches program.
+* If possible, try to use program first, so runtime has a chance to optimize it.
+* Load using <code>glProgramBinary()</code>.
+* Meant for caching and startup time reduction - not for distribution.
+* Be ready to recompile, if <code>glProgramBinary()</code> fails.
