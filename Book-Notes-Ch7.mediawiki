@@ -1,0 +1,7 @@
+<h1>Chapter 7: Vertex Processing</h1>
+
+=Vertex Shader Inputs (Pg. 242)=
+
+''To Be Continued''
+
+[[Book-Notes-Ch8|Next]]
