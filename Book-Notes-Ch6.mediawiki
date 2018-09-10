@@ -58,7 +58,7 @@
 * declared and defined using struct keyword, like C
 * typename used without struct, like C++
 
-=Math Built-ins=
+=Math Built-ins (Pg. 215)=
 * component-wise:
 ** <code>abs()</code>
 ** <code>sign()</code>
@@ -89,7 +89,7 @@
 ** <code>refract()</code>
 ** <code>faceforward()</code>
 
-=Data Manipulation Built-ins=
+=Data Manipulation Built-ins (Pg. 218)=
 * <code>frexp()</code> and <code>ldexp()</code> for dismantling & assembling floating-point values
 * <code>uintBitsToFloat()</code> and <code>floatBitsToUint()</code> for lower-level control
 * <code>isnan()</code>, <code>isinf()</code>
@@ -100,7 +100,7 @@
 * <code>bitfieldExtract()</code>, <code>bitfieldInsert()</code>, and <code>bitfieldReverse()</code> - provided for bitfield manipulation
 * <code>bitCount()</code>, <code>findLSB()</code>, <code>findMSB()</code> - other bit-level built-ins
 
-=Compilation Feedback=
+=Compilation Feedback (Pg. 219)=
 * <code>glGetShaderiv()</code> can be used to query:
 ** <code>GL_COMPILE_STATUS</code>
 ** <code>GL_SHADER_TYPE</code>
@@ -108,7 +108,7 @@
 ** <code>GL_INFO_LOG_LENGTH</code>
 * <code>glGetShaderInfoLog()</code> - compiler errors, warnings, and messages
 
-=Linker Feedback=
+=Linker Feedback (Pg. 223)=
 * <code>glGetProgramiv()</code> can be used to query:
 ** <code>GL_LINK_STATUS</code>
 ** <code>GL_INFO_LOG_LENGTH</code>
@@ -119,27 +119,27 @@
 ** <code>GL_PROGRAM_BINARY_LENGTH</code>
 * <code>glGetProgramInfoLog()</code> - linker errors, warnings, and messages
 
-=Separable Program Mode=
+=Separable Program Mode (Pg. 225)=
 * Before linking, set <code>GL_PROGRAM_SEPARABLE</code> via <code>glProgramParameteri()</code>
 * Programs are combined into pipelines created with <code>glGenProgramPipelines()</code> by calling <code>glUseProgramStages()</code> on each program contributing stages to the pipeline.
 * Finally, call <code>glBindProgramPipeline()</code> to use it.
 * <code>glGetProgramStageiv()</code> is used to query stages:
 ** <code>GL_ACTIVE_SUBROUTINES</code>
 
-=Interface Matching=
+=Interface Matching (Pg. 227)=
 * Shader stage inputs & outputs are matched based on name and type.
 * Qualification must also match.
 * Interface blocks and structs must have same members in same order.
 * Arrays must match in size.
 * <code>layout</code> qualifier may be used as a substitute for matching by name.
 
-=Interface Inspection=
+=Interface Inspection (Pg. 228)=
 * <code>glGetProgramInterfaceiv()</code> can be used to inspect <code>GL_PROGRAM_INPUT</code> or <code>GL_PROGRAM_OUTPUT</code>.
 ** <code>GL_ACTIVE_RESOURCES</code> indicates number of inputs or outputs.
 * <code>glGetProgramResourceName()</code> can query the name of a given member.
 * <code>glGetProgramResourceiv()</code> can query one or more attributes of a given member.
 
-=Subroutine Uniforms=
+=Subroutine Uniforms (Pg. 231)=
 * Like function pointers set by host.
 * <code>subroutine</code> keyword either creates or references an identifier for grouping compatible functions and uniforms.
 * Subroutine uniforms are set as an array, with locations of subroutines being set (GLSL >= 430) via <code>layout (index)</code> and queryable via <code>glGetProgramResourceIndex()</code>.
@@ -148,10 +148,12 @@
 * have no default value - ''must be set every time!''
 * more efficient than changing program object
 
-=Program Binaries=
+=Program Binaries (Pg. 235)=
 * Call <code>glProgramParametri()</code> with <code>GL_PROGRAM_BINARY_RETRIEVABLE_HINT = GL_TRUE</code>, before linking.
 * <code>glGetProgramBinary()</code> fetches program.
 * If possible, try to use program first, so runtime has a chance to optimize it.
 * Load using <code>glProgramBinary()</code>.
 * Meant for caching and startup time reduction - not for distribution.
 * Be ready to recompile, if <code>glProgramBinary()</code> fails.
+
+[[Book-Notes-Ch7|Next]]
