@@ -37,6 +37,12 @@
 * Setting the divisor to 0 disables (i.e. reverts to varying per-vertex).
 * base instance parameter offsets ''after'' division
 
+==Indirect Draws (Pg. 269)==
+* read drawing parameters from buffers
+* <code>glDrawArraysIndirect()</code> assumes buffer is <code>DrawArraysIndirectCommand
+* <code>glDrawElementsIndirect()</code> assumes buffer is <code>DrawArraysIndirectCommand
+* The <code>Multi</code> versions of these take an array of such structs.
+
 ''To Be Continued''
 
 [[Book-Notes-Ch8|Next]]
