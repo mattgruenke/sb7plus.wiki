@@ -1,6 +1,28 @@
 <h1>Chapter 7: Vertex Processing</h1>
 
 =Vertex Shader Inputs (Pg. 242)=
+* <code>glVertexAttribPointer()</code> can be seen as a higher-level wrapper of:
+** <code>glVertexAttribFormat()</code>
+** <code>glVertexAttribBinding()</code>
+** <code>glVertexAttribBuffer()</code>
+* <code>glVertexAttribFormat()</code> can normalize members, dividing them by max positive value and clamping negative values to -1, 0.
+* <code>GL_FIXED</code> isn't normalized.
+* Use <code>glVertexAttribIFormat()</code> to pass integer types w/o conversion to float.
+* Double-indirection is used between vertex attribs and buffers, so that buffers can be swapped out w/o having to re-establish how individual attribs are mapped.
+* <code>glVertexAttribBinding()</code> maps attributes to a binding index.
+* <code>glBindVertexBuffer()</code> maps buffers to a binding index.
+
+=Vertex Shader Outputs (Pg. 247)=
+* The pre-defined <code>gl_PerVertex</code> output block includes position, point size, and clip/cull distance.
+
+=Drawing Commands=
+* Drawing commands can be classified as indexed and non-indexed.
+* Another aspect is whether they're direct or indirect.
+
+==Indexed Drawing Commands (Pg. 249)==
+* <code>glDrawArrays()</code> is non-indexed.
+* Indexed drawing commands require <code>GL_ELEMENT_ARRAY_BUFFER</code> buffer target, to supply the vertex indices.
+
 
 ''To Be Continued''
 
