@@ -22,7 +22,20 @@
 ==Indexed Drawing Commands (Pg. 249)==
 * <code>glDrawArrays()</code> is non-indexed.
 * Indexed drawing commands require <code>GL_ELEMENT_ARRAY_BUFFER</code> buffer target, to supply the vertex indices.
+* Indexed drawing commands are identifiable by the presence of the word <code>Elements</code> in their name.
+* <code>glDrawElementsInstancedBaseVertexBaseInstance()</code> is the most fundamental indexed, direct drawing command.
+* The <code>BaseVertex</code> version of <code>glDrawElements</code> adds an offset parameter to find the first index, allowing buffers to contain geometry for multiple objects.
+* Primitive restart enables multiple triangle strips, fans, and others to be drawn with a single call - enabled by <code>glEnable( GL_PRIMITIVE_RESTART )</code> with <code>glPrimitiveRestartIndex( marker_value )</code>
 
+==Instancing (Pg. 255)==
+* same input geometry can be drawn multiple times with a call to (or variants of):
+** <code>glDrawArraysInstanced()</code>
+** <code>glDrawElementsInstanced()</code>
+* <code>gl_InstanceID</code> acts like a static int vertex attribute, automatically incremented per inst.
+* <code>gl_InstanceID</code> defaults to 0, for non-instanced drawing commands
+* The rate at which vertex attribs vary can be adjusted using <code>glVertexAttribDivisor()</code>, which can be mixed for each attribute.
+* Setting the divisor to 0 disables (i.e. reverts to varying per-vertex).
+* base instance parameter offsets ''after'' division
 
 ''To Be Continued''
 
