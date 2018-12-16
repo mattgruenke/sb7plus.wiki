@@ -39,9 +39,10 @@
 
 ==Indirect Draws (Pg. 269)==
 * read drawing parameters from buffers
-* <code>glDrawArraysIndirect()</code> assumes buffer is <code>DrawArraysIndirectCommand
-* <code>glDrawElementsIndirect()</code> assumes buffer is <code>DrawArraysIndirectCommand
+* <code>glDrawArraysIndirect()</code> assumes buffer is <code>DrawArraysIndirectCommand</code>
+* <code>glDrawElementsIndirect()</code> assumes buffer is <code>DrawArraysIndirectCommand</code>
 * The <code>Multi</code> versions of these take an array of such structs.
+
 
 ''To Be Continued''
 
