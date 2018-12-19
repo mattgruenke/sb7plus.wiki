@@ -69,6 +69,19 @@
 * No changes to feedback are allowed between begin and end calls.
 * Transform feedback can be performed without rasterization, by preceding with <code>glEnable( GL_RASTER_DISCARD )</code> (and making the corresponding call to <code>glDisable()</code>, afterward).
 
-''To Be Continued''
+
+=Clipping (Pg. 296)=
+* guard band: non-visible portions of triangles are still rasterized just outside the viewport.
+* Custom clip distances are settable via <code>gl_ClipDistance[]</code>, in vertex shaders (Pg. 300).
+* <code>gl_ClipDistance</code> also (?) exists in <code>gl_PerVertex</code> block, writable by the last of the vertex, tessellation evaluation, or geometry shaders.
+* To use, <code>glEnable( GL_CLIP_DISTANCEn )</code>, where <code>n < GL_MAX_CLIP_DISTANCES</code>.
+* Each (?) clipping plane must be enabled, individually.
+* If the distances are all positive, then the vertex is considered inside the volume.
+* Fragments with any negative clip distances are discarded.
+* <code>gl_ClipDistance[]</code> is provided as an input to fragment shaders.
+* Clip distances are interpolated, and can be used for vignetting or AA of clipped edges.
+* Note that entire points and lines are clipped, even with large values of <code>gl_PointSize</code>.
+* Culling is available by writing <code>gl_CullDistance[]</code>, instead.
+* Culling differs from clipping by discarding entire primitives in which ''any'' vertex has a negative distance.
 
 [[Book-Notes-Ch8|Next]]
