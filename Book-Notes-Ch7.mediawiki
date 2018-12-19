@@ -61,6 +61,13 @@
 * Spacing can be added, in interleaved mode, by specifying <code>gl_SkipComponentsN</code>, where ''N'' is the number of components to skip.
 * <code>gl_NextBuffer</code> causes interleaved mode to advance to the next buffer.
 
+==Starting, Pausing, and Stopping Transform Feedback (Pg. 284)==
+* Transform feedback is started using <code>glBeginTransformFeedback()</code> and ended using <code>glEndTransformFeedback()</code>.
+* <code>primitiveMode</code> must match draw type, according to table 7.3.
+* <code>glPauseTransformFeedback()</code> and <code>glResumeTransformFeedback()</code> are used for pausing and resuming it.
+* Starting transform feedback resets output to the beginning of the first binding.
+* No changes to feedback are allowed between begin and end calls.
+* Transform feedback can be performed without rasterization, by preceding with <code>glEnable( GL_RASTER_DISCARD )</code> (and making the corresponding call to <code>glDisable()</code>, afterward).
 
 ''To Be Continued''
 
