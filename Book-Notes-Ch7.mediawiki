@@ -43,6 +43,24 @@
 * <code>glDrawElementsIndirect()</code> assumes buffer is <code>DrawArraysIndirectCommand</code>
 * The <code>Multi</code> versions of these take an array of such structs.
 
+=Storing Transformed Vertices (Pg. 278)=
+* Transform feedback occurs prior to rasterization.
+* <code>EmitVertex()</code> is used to store vertices from geometry shaders.
+* Written data is accessible using <code>glGetBufferSubData()</code>.
+
+==Using Transform Feedback (Pg. 279)==
+* <code>glTransformFeedbackVaryings()</code> specifies which outputs to record.
+* <code>bufferMode</code> specifies whether to interleave all attributes in a single buffer or to write one buffer per attribute.
+* <code>glTransformFeedbackVaryings()</code> must be followed by linking the program - even if it had already been linked.
+* Specify the <code>GL_TRANSFORM_FEEDBACK_BUFFER</code> binding point, in calls to <code>glBindBuffer()</code> and <code>glBufferData()</code>.
+* In <code>glBufferData()</code>, consider specifying <code>GL_DYNAMIC_COPY</code>.
+* <code>glBindBufferBase()</code> or <code>glBindBufferRange()</code> may be used instead of <code>glBindBuffer()</code>, in order to bind multiple.
+* <code>glBindBufferRange()</code> can bind different sections of the same buffer to different binding points.
+* <code>GL_MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS</code> can be used to query the number of index values for bindings.
+* <code>GL_MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS</code> can be used to query the number of attributes writable in interleaved mode.
+* Spacing can be added, in interleaved mode, by specifying <code>gl_SkipComponentsN</code>, where ''N'' is the number of components to skip.
+* <code>gl_NextBuffer</code> causes interleaved mode to advance to the next buffer.
+
 
 ''To Be Continued''
 
