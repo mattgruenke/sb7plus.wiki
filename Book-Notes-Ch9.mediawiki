@@ -48,6 +48,16 @@
 ** <code>glStencilMaskSeparate()</code> can be used to control which bits of the stencil buffer are modifiable.
 
 ==Depth Testing (Pg. 376)==
+* For this purpose, Z components are scaled from 0 to 1.
+* Comparisons are controlled by <code>glDepthFunc()</code>.
+* The depth buffer is only updated when depth desting is enabled.
+* Depth testing is enabled be <code>glEnable( GL_DEPTH_TEST )</code>.
+* By default, depth testing is disabled.
+* Depth buffer updates can also be disabled using <code>glDepthMask( GL_FALSE )</code>.
+* Depth clamping:
+** Is activated by <code>glEnable( GL_DEPTH_CLAMP )</code>.
+** Disables clipping against near & far planes (0 and 1, respectively).
+** Sets all such values to 0 or 1.
 
 ==Early Testing (Pg. 380)==
 
