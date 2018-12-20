@@ -2,11 +2,33 @@
 
 =Fragment Shaders=
 ==Interpolation and Storage Qualifiers (Pg. 366)==
+* All float inputs to fragment shaders are interpolated, by default.
+* Integers may not be interpolated.
+* To override or explicitly confirm the interpolation mode, use the <code>flat</code> and <code>smooth</code> storage qualifiers.
+* These storage qualifiers can be applied to entire blocks, then overridden at the member-level.  For example:
+<source lang="glsl">flat in my_inputs
+{
+    vec2        pos;
+    int         id;
+    smooth vec3 color;
+};</source>
+* Flat inputs are determined by the "provoking vertex".
+** This can be configured using <code>glProvokingVertex()</code>.
+** The default is <code>GL_LAST_VERTEX_CONVENTION</code>.
+* To override perspective-correct interpolation, use the <code>nonperspective</code> storage qualifier.
 
 =Per-Fragment Tests=
 * Color buffer updates by fragments are gated by three tests: scissor, stencil, and depth.
 
 ==Scissor Testing (Pg. 369)==
+* Scissor testing involves one or more screen-space rectangles used to mask off individual fragments.
+* It's specified using <code>glScissorIndexed()</code> or <code>glScissorIndexedv()</code>.
+* <code>glScissor()</code> writes to all the supported rectangles.
+* <code>glScissorArrayv()</code> writes a contiguous range.
+* Scissor rectangles are selected using the <code>gl_ViewportIndex</code> geometry shader output variable.
+* <code>glEnable( GL_SCISSOR_TEST )</code> enables all rectangles.
+* <code>glEnablei()</code> controls per-viewport scissor testing.
+* Note that <code>glClear()</code> and <code>glClearBufferv()</code> are affected by first scissor rectangle (if scissor testing is enabled).
 
 ==Stencil Testing (Pg. 372)==
 
