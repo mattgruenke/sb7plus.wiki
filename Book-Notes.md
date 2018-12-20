@@ -14,3 +14,6 @@ Contents:
 * [Chapter 4: Math for 3D Graphics](Book-Notes-Ch4)
 * [Chapter 5: Data](Book-Notes-Ch5)
 * [Chapter 6: Shaders and Programs](Book-Notes-Ch6)
+* [Chapter 7: Vertex Processing](Book-Notes-Ch7)
+* [Chapter 8: Primitive Processing](Book-Notes-Ch8)
+* [Chapter 9: Fragment Processing and the Framebuffer](Book-Notes-Ch9)
