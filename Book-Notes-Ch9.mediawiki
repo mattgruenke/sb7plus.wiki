@@ -60,5 +60,16 @@
 ** Sets all such values to 0 or 1.
 
 ==Early Testing (Pg. 380)==
+* Logically, depth and stencil tests occur after shading.
+* Modifying <code>gl_FragDepth</code> forces this less-efficient ordering.
+* To tell OpenGL you're doing this, redeclare <code>gl_FragDepth</code> as:
+<source lang="glsl">layout (qual) out float gl_FragDepth;</source>
+* where ''qual'' indicates how the modified value relates to the original:
+** <code>depth_any</code>
+** <code>depth_less</code>
+** <code>depth_greater</code>
+** <code>depth_unchanged</code>
+* <code>depth_unchanged</code> only concerns depth ''testing'', though the modified value will still be written into the depth buffer.
+
 
 ''To be continued...''
