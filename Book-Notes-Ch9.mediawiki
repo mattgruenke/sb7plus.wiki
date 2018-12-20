@@ -31,6 +31,21 @@
 * Note that <code>glClear()</code> and <code>glClearBufferv()</code> are affected by first scissor rectangle (if scissor testing is enabled).
 
 ==Stencil Testing (Pg. 372)==
+* must be supported by the framebuffer's format
+* activated using <code>glEnable( GL_STENCIL_TEST )</code>
+* Most implementations support 8-bits per pixel.
+* <code>glStencilFuncSeparate()</code>
+** controls when stencil tests pass or fail
+** can be face-dependent
+** The <code>ref</code> parameter is a value provided for comparison.
+** The <code>mask</code> parameter is applied to both <code>ref</code> and the buffer contents, prior to comparison.
+* <code>glStencilOpSeparate()</code>
+** controls handling of fragments, based on whether stencil and depth tests pass or fail
+** ops are all ways to modify the stencil buffer: keep, zero, replace, invert, and inc/dec with/without saturation.
+* Modifying the stencil buffer:
+** It can be cleared using <code>glClearBufferiv()</code> with <code>buffer = GL_STENCIL</code>, <code>drawBuffer = 0</code>, and <code>*value = 0</code>.
+** It can be drawn with a <code>pass</code> op of <code>GL_REPLACE</code> and a nonzero <code>ref</code> value.
+** <code>glStencilMaskSeparate()</code> can be used to control which bits of the stencil buffer are modifiable.
 
 ==Depth Testing (Pg. 376)==
 
