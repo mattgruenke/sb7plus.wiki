@@ -1,3 +1,17 @@
 <h1>Chapter 9: Fragment Processing and the Framebuffer</h1>
 
+=Fragment Shaders=
+==Interpolation and Storage Qualifiers (Pg. 366)==
+
+=Per-Fragment Tests=
+* Color buffer updates by fragments are gated by three tests: scissor, stencil, and depth.
+
+==Scissor Testing (Pg. 369)==
+
+==Stencil Testing (Pg. 372)==
+
+==Depth Testing (Pg. 376)==
+
+==Early Testing (Pg. 380)==
+
 ''To be continued...''
