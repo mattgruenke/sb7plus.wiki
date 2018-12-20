@@ -1,0 +1,5 @@
+<h1>Chapter 8: Primitive Processing</h1>
+
+''Skipped this chapter.  Will revisit, soon.''
+
+[[Book-Notes-Ch9|Next]]
