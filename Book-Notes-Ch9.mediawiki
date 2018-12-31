@@ -71,5 +71,24 @@
 ** <code>depth_unchanged</code>
 * <code>depth_unchanged</code> only concerns depth ''testing'', though the modified value will still be written into the depth buffer.
 
+=Color Output (Pg. 382)=
+* performed after fragment shader and scissor, stencil, & depth tests
+* the last stage before the framebuffer is written
+
+==Blending (Pg. 382)==
+* combines fragment output color with constants and/or current framebuffer contents
+* for fixed-point framebuffers, 
+* enabled with <code>glEnable( GL_BLEND )</code>
+* the input and framebuffer value are first weighted by source and destination factors
+* blend equations then operate on these terms
+* The blend factors are specified using <code>glBlendFunc()</code> or <code>glBlendFuncSeparate()</code>, depending on whether you wnt different terms for alpha.
+* parameters of these functions are specified in table 9.4 (Pg. 384)
+* Use <code>glBlendColor()</code> to set the constant that's used by some blend functions.
+* For blend factors using a SRC1 term, shaders can produce this with a layout qualifier <code>index=1</code>
+<source lang="glsl">layout (location=0, index=1) out vec4 color1;</source>
+* To find limit of available dual output color buffers, query <code>GL_MAX_DUAL_SOURCE_DRAW_BUFFERS</code>.
+* The blend equation is specified using <code>glBlendEquation()</code> or <code>glBlendEquationSeparate()</code>, depending on whether you wnt diffeent treatment of alpha.
+* Parameters of these functions are specified in table 9.5 (Pg. 387).
+
 
 ''To be continued...''
