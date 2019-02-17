@@ -90,5 +90,31 @@
 * The blend equation is specified using <code>glBlendEquation()</code> or <code>glBlendEquationSeparate()</code>, depending on whether you wnt diffeent treatment of alpha.
 * Parameters of these functions are specified in table 9.5 (Pg. 387).
 
+==Logical Operations (Pg. 387)==
+* Mutually exclusive with blending - this takes precedence, if both are enabled.
+* Does not affect floating-point buffer formats.
+* Enabled with <code>glEnable( GL_COLOR_LOGIC_OP )</code>
+* The operation is specified using <code>glLogicOp()</code>, with parameter values specified in table 9.6 (Pg. 388).
+
+==Color Masking (Pg. 388)==
+* Provides the ability to disable writes to one or more color channels.
+* <code>glColorMask()</code> applies to all current rendering buffers.
+* <code>glColorMaski()</code> takes an additional param, indicating which buffer.
+
+=Off-Screen Rendering (Pg. 390)=
+==Framebuffer Objects==
+* Can be generated and initialized by <code>glCreateFramebuffers()</code>.
+* Another option is <code>glGenFramebuffers()</code>, followed by <code>glBindFramebuffer()</code>.
+* <code>glBindFramebuffer()</code> makes the specified buffer current, for reading, writing, or both.
+* <code>GL_FRAMEBUFFER</code> target is equivalent to binding both <code>GL_READ_FRAMEBUFFER</code> and <code>GL_DRAW_FRAMEBUFFER</code>.
+* Binding framebuffer 0 restores the default (usually app's window).
+* Actual storage is supplied by attaching textures to a FBO, using:
+** <code>glNamedFramebufferTexture()</code> - accepts a given FBO.
+** <code>glFramebufferTexture()</code> - accepts a binding point: <code>GL_READ_FRAMEBUFFER</code>, <code>GL_DRAW_FRAMEBUFFER</code>
+* Attachment points are: <code>GL_DEPTH_ATTACHMENT</code>, <code>GL_STENCIL_ATTACHMENTS</code>, <code>GL_COLOR_ATTACHMENTn</code>
+* OpenGL guarantees at least 8 <code>GL_COLOR_ATTACHMENT</code>s
+* OpenGL must als be told where to direct the rendering, using:
+** <code>glDrawBuffer()</code> - operates on FBO currently bound to <code>GL_DRAW_FRAMEBUFFER</code>
+** <code>glNamedFramebufferDrawBuffer()</code> - accepts a given FBO
 
 ''To be continued...''
